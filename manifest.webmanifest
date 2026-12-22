@@ -1,14 +1,20 @@
 {
- "name": "Tamagotchi Paradise 圖鑑＋攻略",
- "short_name": "塔麻攻略",
+ "name": "Tamaparadise 圖鑑＋攻略 by WJ",
+ "short_name": "Tamaparadise",
  "start_url": ".",
  "display": "standalone",
  "background_color": "#fff5fa",
  "theme_color": "#ff8fb8",
  "icons": [
   {
-   "src": "https://tamagotchi-official.com/images/select/img_item_paradise.png",
-   "sizes": "168x160",
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
    "type": "image/png",
    "purpose": "any"
   }
