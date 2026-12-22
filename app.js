@@ -36,12 +36,12 @@ function fieldNav(fields){
   const icons=window.TAMA_DEVICE_ICONS||{};
   const iconFor=id=>NEON_FIELDS.includes(id)?icons.neon:icons[id];
   return `<nav class="field-nav" aria-label="各區域進化路線快速前往">${fields.map(f=>{const ic=iconFor(f.id);const img=ic?`<img class="field-icon" src="${ic}" alt="">`:"";return NEON_FIELDS.includes(f.id)
-    ?`<button type="button" class="neon-btn" data-jump="field-${f.id}">${img}<span>${esc(f.zh)}</span><small>霓虹星球機</small></button>`
+    ?`<button type="button" data-jump="field-${f.id}">${img}${esc(f.zh)}</button>`
     :`<button type="button" data-jump="field-${f.id}">${img}${esc(f.zh)}</button>`}).join("")}</nav>`;
 }
 function matrixHTML(f){
   const tiers=[["0 完美雙錶滿5","tier0"],["0–1 良好","tier1"],["2–5 普通","tier2"],["6+ 疏照顧","tier3"]];
-  let h=`<div class="matrix-wrap" id="field-${f.id}"><h3>${esc(f.zh)}（${esc(f.en)}）進化路線矩陣${NEON_FIELDS.includes(f.id)?' <span class="neon-tag">霓虹星球機</span>':""}</h3>
+  let h=`<div class="matrix-wrap" id="field-${f.id}"><h3>${esc(f.zh)}（${esc(f.en)}）進化路線矩陣</h3>
   <div class="young-row"><span>兒童期：</span>${charCard(byId[f.kidId])}<span>青年期依欄位主食決定 ↓</span></div>
   <div class="matrix"><div class="m-corner">兒童期主食</div>`;
   f.cols.forEach(col=>{
