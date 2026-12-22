@@ -31,12 +31,15 @@ function bindChars(root){
     el.addEventListener("click",()=>openDetail(el.dataset.char));
   });
 }
+const NEON_FIELDS=["cosmic","newtama","tama"];
 function fieldNav(fields){
-  return `<nav class="field-nav" aria-label="各區域進化路線快速前往">${fields.map(f=>`<button type="button" data-jump="field-${f.id}">${esc(f.zh)}</button>`).join("")}</nav>`;
+  return `<nav class="field-nav" aria-label="各區域進化路線快速前往">${fields.map(f=>NEON_FIELDS.includes(f.id)
+    ?`<button type="button" class="neon-btn" data-jump="field-${f.id}"><span>${esc(f.zh)}</span><small>霓虹星球機</small></button>`
+    :`<button type="button" data-jump="field-${f.id}">${esc(f.zh)}</button>`).join("")}</nav>`;
 }
 function matrixHTML(f){
   const tiers=[["0 完美雙錶滿5","tier0"],["0–1 良好","tier1"],["2–5 普通","tier2"],["6+ 疏照顧","tier3"]];
-  let h=`<div class="matrix-wrap" id="field-${f.id}"><h3>${esc(f.zh)}（${esc(f.en)}）進化路線矩陣</h3>
+  let h=`<div class="matrix-wrap" id="field-${f.id}"><h3>${esc(f.zh)}（${esc(f.en)}）進化路線矩陣${NEON_FIELDS.includes(f.id)?' <span class="neon-tag">霓虹星球機</span>':""}</h3>
   <div class="young-row"><span>兒童期：</span>${charCard(byId[f.kidId])}<span>青年期依欄位主食決定 ↓</span></div>
   <div class="matrix"><div class="m-corner">兒童期主食</div>`;
   f.cols.forEach(col=>{
