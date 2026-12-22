@@ -203,7 +203,8 @@ lab(){
   )},
 codes(){
   return section("兌換碼：商店碼 116 組＋實驗室密碼 22 組",`
-  <p>內文區分：<b>商店碼</b>（8 位數字，解鎖商店物品，含 3 組聯名碼）與<b>實驗室密碼</b>（英數 8 碼，看角色細胞）。點卡片複製。</p>
+  <p>內文區分：<b>商店碼</b>（8 位數字，解鎖商店物品，含 3 組聯名碼）與<b>實驗室密碼</b>（英數 8 碼，看角色細胞）。點卡片複製。有圖的卡片是官方／社群公布的物品圖，其餘目前只有文字碼。</p>
+  ${window.TAMA_CODE_HOWTO?`<figure class="lab-chart"><img loading="lazy" src="${window.TAMA_CODE_HOWTO.howto2}" alt="商店碼與實驗室碼兌換方法"><figcaption>兌換方法：長按旋鈕進 Lab Mode，商店→商店碼；研究紀錄→拓麻顯微鏡→實驗室碼（點圖可放大）</figcaption></figure>`:""}
   <div class="toolbar"><input type="search" id="code-q" placeholder="搜尋物品／角色／碼"></div>
   <h3>商店碼（116 組）</h3><div id="shop-grid" class="code-grid"></div>
   <h3>實驗室密碼（22 組）</h3><div id="lab-grid" class="code-grid"></div>`);
@@ -258,7 +259,8 @@ function renderAtlas(){
   const p=document.getElementById("prog"); if(p)p.textContent=gotCount()+" / 199";
 }
 function codeCard(item,kind){
-  return `<button class="code" data-code="${esc(item.code)}"><div class="c">${esc(item.code)}</div>
+  const img=(window.TAMA_CODE_IMAGES||{})[item.code.replace(/\s/g,"")];
+  return `<button class="code" data-code="${esc(item.code)}">${img?`<img class="code-img" loading="lazy" src="${img}" alt="${esc(item.zh)}">`:""}<div class="c">${esc(item.code)}</div>
   <div class="n">${esc(item.zh)} <span style="color:#b9b3e6">${esc(item.en)}</span></div>
   <div class="note">${kind==="shop"?esc(item.cat)+" · 商店碼":"實驗室密碼"}${item.note?" · "+esc(item.note):""}</div></button>`;
 }
