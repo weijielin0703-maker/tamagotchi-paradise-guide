@@ -11,7 +11,7 @@ function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,m=>({"&":"&amp;",
 function gotCount(){return D.chars.filter(c=>store[c.id]&&store[c.id].got).length}
 function toast(msg){const t=document.createElement("div");t.className="toast";t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),1600)}
 const CHAPTERS=[
- ["routes","養成路線圖"],["atlas","七台機圖鑑"],["food","食物類別速查"],["egghunt","尋蛋地圖"],
+ ["routes","養成路線圖"],["atlas","七台機圖鑑"],["food","尋蛋食物速查"],
  ["guide","養成手冊"],["lab","大蛋機"],["codes","商店碼"]];
 let current="routes";
 const nav=document.getElementById("chapters"), app=document.getElementById("app");
@@ -75,7 +75,7 @@ guide(){
    <p>兒童期換領域／星球停留 1 小時以上，兒童型態會換成新領域、食物細胞清除；青年期後領域鎖定。霓虹機三顆星球（宇宙／新塔麻／塔麻）也是這樣換，換好再餵目標青年食物，不要來回跳。</p>`)
   +block("2","gt-blue","法則二：兒童期主食決定青年期",
   `<p>兒童期約 24 小時。食物分三類加「預設」：同類累積 5 點得 1 個食物細胞圖示（每類最多 4 個），進化時佔最多的一類決定青年型態；沒有一類佔最多、並列或只餵預設飼料 → 走預設欄。青年期後食物不再影響成體。</p>
-   <p>想餵哪一類，先到「食物類別速查」搜尋食物，就能看到去哪個星球、火山還是溫泉尋蛋。</p>`)
+   <p>想餵哪一類，先到「尋蛋食物速查」搜尋食物，就能看到去哪個星球、火山還是溫泉尋蛋。</p>`)
   +block("3","gt-purple","法則三：龍捲風（照顧失誤）決定成體",
   `<p>青年期約 24 小時。兒童＋青年累計龍捲風決定成體落在哪一列：</p>
    <div class="tier-chips"><span class="tier0">0 完美雙錶滿5</span><span class="tier1">0–1 良好</span><span class="tier2">2–5 普通</span><span class="tier3">6+ 疏照顧</span></div>
@@ -118,15 +118,9 @@ atlas(){
   </div>
   <div id="atlas-grid" class="grid"></div>`);
 },
-egghunt(){return section("尋蛋地圖（Egg Hunt）",`
-<p>尋蛋有兩個地點：<b>火山</b>與<b>溫泉</b>（注意是「溫泉」，不是「泉水」）。19:00 前可出發，最多帶 3 隻一起找；找到的食材就是各領域矩陣欄位標的食物，欄位標籤會寫火山尋蛋／溫泉尋蛋／兩邊都有。</p>
-<ul><li>一般食材 +1／+2 點，料理成品 +4 點（同類食材 ×3 烹飪，或商店購買）。</li>
-<li>同類累積 5 點＝1 個食物細胞圖示；兒童期只要目標類別圖示最多即可，之後可改餵便宜飼料。</li>
-<li><b>Golden Peach（黃金桃）</b>：湊滿 9 顆蛋的獎勵，心情 +20 並消除 1 個龍捲風；商店買不到，留著當保險。</li></ul>
-${D.fields.map(f=>`<h3>${esc(f.zh)}</h3><ul>${f.cols.filter(c=>c.foods.length).map(c=>`<li><b>${esc(c.cat)}</b>（${esc(c.hunt)}）：${c.foods.map(x=>`${x[0]} ${esc(x[1])} ${esc(x[2])}`).join("、")}</li>`).join("")}</ul>`).join("")}`)},
 food(){
-  return section("食物類別速查（可搜尋）",`
-  <p>搜尋食物名稱，就能看到要去哪個領域／星球、火山還是溫泉尋蛋，以及會養出哪隻青年期。食物只在兒童期影響進化：同類 5 點＝1 個食物細胞圖示，每類最多 4 個，佔最多的一類決定青年期。</p>
+  return section("尋蛋食物速查（可搜尋）",`
+  <p>尋蛋地點有<b>火山</b>與<b>溫泉</b>（是「溫泉」不是「泉水」），19:00 前可出發、最多帶 3 隻；一般食材 +1／+2 點，料理成品 +4 點（同類食材 ×3 烹飪或商店買）；湊滿 9 顆蛋得 <b>Golden Peach 黃金桃</b>（心情 +20、消 1 個龍捲風，商店買不到）。</p><p>搜尋食物名稱，就能看到要去哪個領域／星球、火山還是溫泉尋蛋，以及會養出哪隻青年期。食物只在兒童期影響進化：同類 5 點＝1 個食物細胞圖示，每類最多 4 個，佔最多的一類決定青年期。</p>
   <div class="toolbar"><input type="search" id="food-q" placeholder="搜尋食物，例如：蘋果、閃亮果實、肉">
   <span class="hunt-filter"><button type="button" data-hunt="" class="active">全部</button><button type="button" data-hunt="火山尋蛋">🌋 火山</button><button type="button" data-hunt="溫泉尋蛋">♨️ 溫泉</button><button type="button" data-hunt="兩邊都有">兩邊都有</button></span></div>
   <p class="progress" id="food-count"></p>
@@ -354,6 +348,7 @@ function openDetail(id){
 }
 render();
 
-(function(){const b=document.getElementById("to-top");if(!b)return;
+(function(){let b=document.getElementById("to-top");
+if(!b){b=document.createElement("button");b.id="to-top";b.setAttribute("aria-label","返回頂層");b.title="返回頂層";b.innerHTML="⬆<span>頂層</span>";document.body.appendChild(b);}
 addEventListener("scroll",()=>b.classList.toggle("show",scrollY>400),{passive:true});
 b.onclick=()=>scrollTo({top:0,behavior:"smooth"});})();
