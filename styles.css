@@ -194,3 +194,69 @@ table{color:#3d2b5c}th{background:#f3efff}th,td{border-color:#e3d9ff}
 
 .field-nav button{display:inline-flex;align-items:center;gap:6px}
 .field-icon{width:30px;height:30px;object-fit:contain;border-radius:50%}
+
+/* ===== mobile adaptation (<=640px); desktop unchanged ===== */
+.detail{z-index:70}
+.tier-chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.tier-chips span{color:#fff;font-weight:800;font-size:13px;border-radius:999px;padding:4px 12px}
+.lab-chart.zoom{overflow-x:auto;-webkit-overflow-scrolling:touch}
+@media(max-width:640px){
+  body{padding:8px 6px 36px}
+  header{padding:8px 2px 0}
+  .header-deco{gap:7px}
+  .header-deco img{width:40px;height:40px;padding:3px}
+  .official-logo{width:min(205px,56vw);margin-top:2px}
+  h1{font-size:24px;margin:2px 2px 0}
+  .sub{font-size:13px;margin:0 2px 10px}
+  #chapters{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:6px 0 12px}
+  #chapters button{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:44px;padding:7px 4px;font-size:14px}
+  #chapters .field-icon{width:24px;height:24px}
+  section.card{padding:13px 10px;border-radius:20px}
+  section.card h2{font-size:19px;padding:6px 14px;max-width:100%}
+  section.card h3{font-size:16px}
+  p,li{font-size:15px}
+  input,select,textarea{font-size:16px;min-height:44px}
+  .toolbar{gap:7px}
+  .toolbar input[type=search]{flex:1 1 100%}
+  .toolbar select{flex:1 1 28%;min-width:0;padding:9px 6px}
+  /* field quick nav: one sticky row, swipe sideways (matrix itself never scrolls) */
+  .field-nav{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:7px 2px;margin:0 -2px 10px}
+  .field-nav::-webkit-scrollbar{display:none}
+  .field-nav button{flex:0 0 auto;min-height:42px;padding:6px 11px;font-size:14px}
+  .field-nav .field-icon{width:25px;height:25px}
+  .matrix-wrap{scroll-margin-top:62px}
+  .matrix{grid-template-columns:26px repeat(4,minmax(0,1fr));gap:4px}
+  .m-head{padding:6px 2px}
+  .m-head .cat{font-size:13px}
+  .hunt{font-size:10.5px;padding:1px 6px}
+  .food{font-size:11.5px;padding:3px 0}
+  .m-default{font-size:11.5px}
+  .m-cell{padding:6px 1px}
+  .m-cell .zh{font-size:13px}
+  .m-cell .en{font-size:10px}
+  .m-rowlabel,.m-corner{font-size:11.5px}
+  .young-row .char{width:92px}
+  .grid{grid-template-columns:repeat(3,1fr);gap:8px}
+  .char{padding:7px 2px}
+  .char img{width:64px;height:64px}
+  .char .zh{font-size:14px}
+  .char .en,.char .jp{font-size:10.5px}
+  .code-grid{grid-template-columns:repeat(2,1fr);gap:8px}
+  .code{padding:10px 9px}
+  .code-img{height:84px;padding:4px}
+  .code .c{font-size:16px;letter-spacing:1px}
+  .code .n{font-size:14.5px}
+  .code .note{font-size:11.5px}
+  .food-grid{grid-template-columns:1fr}
+  .food-card{padding:11px}
+  .food-route img{width:56px;height:56px}
+  .hunt-filter button{min-height:40px;padding:7px 12px}
+  .guide-block{padding:12px 12px 4px}
+  .lab-chart.zoom img{width:230%;max-width:none}
+  .sheet{padding:14px 14px 22px}
+  .sheet img.big{width:150px;height:150px}
+  .tabs button{min-height:48px}
+  .close{min-width:44px;min-height:44px}
+  #to-top{right:12px;bottom:16px}
+  footer{font-size:12.5px}
+}
