@@ -37,9 +37,9 @@ const NEON_FIELDS=["cosmic","newtama","tama"];
 function fieldNav(fields){
   const icons=window.TAMA_DEVICE_ICONS||{};
   const iconFor=id=>NEON_FIELDS.includes(id)?icons.neon:icons[id];
-  return `<nav class="field-nav" aria-label="各區域進化路線快速前往">${fields.map(f=>{const ic=iconFor(f.id);const img=ic?`<img class="field-icon" src="${ic}" alt="">`:"";return NEON_FIELDS.includes(f.id)
+  return `<div class="field-nav-wrap"><div class="swipe-hint"><span class="swipe-hand" aria-hidden="true">👈</span><span>左右滑動選星球／領域，霓虹三星球在最右邊</span><span class="swipe-hand swipe-hand-r" aria-hidden="true">👉</span></div><nav class="field-nav" aria-label="各區域進化路線快速前往（手機可左右滑動）">${fields.map(f=>{const ic=iconFor(f.id);const img=ic?`<img class="field-icon" src="${ic}" alt="">`:"";return NEON_FIELDS.includes(f.id)
     ?`<button type="button" data-jump="field-${f.id}">${img}${esc(f.zh)}</button>`
-    :`<button type="button" data-jump="field-${f.id}">${img}${esc(f.zh)}</button>`}).join("")}</nav>`;
+    :`<button type="button" data-jump="field-${f.id}">${img}${esc(f.zh)}</button>`}).join("")}</nav></div>`;
 }
 function matrixHTML(f){
   const tiers=[["0 完美雙錶滿5","tier0"],["0–1 良好","tier1"],["2–5 普通","tier2"],["6+ 疏照顧","tier3"]];
