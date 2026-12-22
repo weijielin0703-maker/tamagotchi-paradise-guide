@@ -16,7 +16,9 @@ const CHAPTERS=[
 let current="routes";
 const nav=document.getElementById("chapters"), app=document.getElementById("app");
 CHAPTERS.forEach(([id,label])=>{
-  const b=document.createElement("button");b.textContent=label;b.dataset.id=id;
+  const b=document.createElement("button");b.dataset.id=id;
+  const _ic=(window.TAMA_DEVICE_ICONS||{})[id];
+  if(_ic){const _im=document.createElement("img");_im.className="field-icon";_im.src=_ic;_im.alt="";b.appendChild(_im);b.appendChild(document.createTextNode(label))}else b.textContent=label;
   b.onclick=()=>{current=id;render();window.scrollTo({top:0})};nav.appendChild(b);
 });
 function charCard(c){
