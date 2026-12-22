@@ -353,3 +353,7 @@ function openDetail(id){
   };
 }
 render();
+
+(function(){const b=document.getElementById("to-top");if(!b)return;
+addEventListener("scroll",()=>b.classList.toggle("show",scrollY>400),{passive:true});
+b.onclick=()=>scrollTo({top:0,behavior:"smooth"});})();
