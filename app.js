@@ -1,5 +1,7 @@
 "use strict";
 const D=window.TAMA_DATA;
+const IMG=window.TAMA_IMAGES||{};
+function imgSrc(c){return IMG[c.id]||c.img}
 const byId={}; D.chars.forEach(c=>byId[c.id]=c);
 const fieldById={}; D.fields.forEach(f=>fieldById[f.id]=f);
 const LS_KEY="tama-paradise-collection-v1";
@@ -22,7 +24,7 @@ function charCard(c){
   const got=store[c.id]&&store[c.id].got;
   return `<div class="char" data-char="${c.id}" role="button" tabindex="0">
     ${got?'<span class="got">✓</span>':""}
-    <img loading="lazy" referrerpolicy="no-referrer" src="${esc(c.img)}" alt="${esc(c.zh)}">
+    <img loading="lazy" referrerpolicy="no-referrer" src="${esc(imgSrc(c))}" alt="${esc(c.zh)}">
     <div class="zh">${esc(c.zh)}</div><div class="en">${esc(c.en)}</div><div class="jp">${esc(c.jp)}</div></div>`;
 }
 function bindChars(root){
@@ -54,7 +56,7 @@ function matrixHTML(f){
     h+=`<div class="m-rowlabel ${tiers[t][1]}">${tiers[t][0]}</div>`;
     f.cols.forEach((col,ci)=>{
       const c=byId[col.adultIds[t]];
-      h+=`<div class="m-cell col${ci}" data-char="${c.id}"><img loading="lazy" referrerpolicy="no-referrer" src="${esc(c.img)}" alt="${esc(c.zh)}">
+      h+=`<div class="m-cell col${ci}" data-char="${c.id}"><img loading="lazy" referrerpolicy="no-referrer" src="${esc(imgSrc(c))}" alt="${esc(c.zh)}">
       <div class="zh">${esc(c.zh)}</div><div class="en">${esc(c.en)}</div></div>`;
     });
   }
@@ -169,11 +171,10 @@ notes(){return section("注意事項／未證實情報",`
 <li>中文名為社群非官方譯名，少數為暫譯；英文名部分為日文羅馬拼音，可能與官方英文名不同。</li>
 <li>毛蓬蓬欄 Milktchi／Neliatchi 順序未確認，照現有攻略寫法並已標明。</li>
 <li>機器兔吉（Mimimimitchi）取得條件未完全證實。</li>
-<li>新塔麻星球 Myaotchi／Morumotchi／Jemutchi／Bacchi 官方圖鑑未收錄該名稱，使用 Wiki 圖並已標明；蛋圖為示意圖。</li>
-<li>森林／南國／冰雪青年期圖暫以該領域兒童期圖示意。</li>
+<li>新塔麻星球 Myaotchi／Morumotchi／Jemutchi／Bacchi 為同角色的不同羅馬拼音寫法（Meowtchi／Molmotchi／Gemtchi／Batchi）。</li>
 <li>商店碼為社群彙整：部分碼只適用南國／冰川／霓虹機型，卡片備註有寫；另有來源列 Kuchipatchi 實驗室密碼 C1X9 FUKR，未證實，未列入 22 組。</li>
 <li>生病機率、尋蛋機率等數字為社群估計，非官方公布。</li>
-<li>本站圖片經公開圖床引用官方美術圖；若圖床失效，圖片可能無法顯示。</li></ul>`)}
+<li>本站角色圖為官方美術圖縮圖，內嵌於網站檔案，不依賴外部圖床。</li></ul>`)}
 };
 function renderAtlas(){
   const q=(document.getElementById("q").value||"").toLowerCase();
@@ -232,14 +233,14 @@ function openDetail(id){
     chain=`<div class="route-chain">
       ${r.kid?`<div class="step">兒童期<br><b>${esc(r.kid)}</b></div><span>→</span>`:""}
       ${r.young?`<div class="step">青年期<br><b>${esc(r.young)}</b></div><span>→</span>`:""}
-      <div class="step"><img referrerpolicy="no-referrer" src="${esc(c.img)}" alt="">成體<br><b>${esc(c.zh)}</b></div></div>`;
+      <div class="step"><img referrerpolicy="no-referrer" src="${esc(imgSrc(c))}" alt="">成體<br><b>${esc(c.zh)}</b></div></div>`;
   }
   const foods=r.foods&&r.foods.length?`<p><b>主食（${esc(r.cat||"")}）</b>：${r.foods.map(x=>`${x[0]} ${esc(x[1])} ${esc(x[2])}`).join("、")}<br>
     食物細胞：同類 5 點＝1 圖示，最多 4 個，兒童期佔最多決定青年期。</p>`:"";
   const el=document.getElementById("detail");
   el.innerHTML=`<div class="sheet">
     <button class="close" aria-label="關閉">×</button>
-    <img class="big" referrerpolicy="no-referrer" src="${esc(c.img)}" alt="${esc(c.zh)}">
+    <img class="big" referrerpolicy="no-referrer" src="${esc(imgSrc(c))}" alt="${esc(c.zh)}">
     <h2>${esc(c.zh)}</h2>
     <div class="names">${esc(c.en)} · ${esc(c.jp)}<br>
     <span class="tag">${f?esc(f.zh):"共通"}</span><span class="tag">${esc(c.stage)}</span>

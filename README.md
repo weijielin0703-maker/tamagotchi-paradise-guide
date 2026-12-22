@@ -17,19 +17,14 @@
 - `styles.css` — 深色主題與進化矩陣版式
 - `app.js` — 章節、圖鑑、矩陣、詳細面板、碼搜尋複製
 - `data.js` — 199 項角色、9 領域矩陣、商店碼與實驗室密碼資料（UTF-8 文字）
+- `images.js` — 199 張角色圖縮圖（384px WebP，base64 內嵌）
 - `README.md` — 本說明
 
-所有檔案皆為 UTF-8 文字，沒有 binary 檔案；角色圖以 URL 引用（hotlink），不下載、不內嵌 base64。
+所有檔案皆為 UTF-8 文字；角色圖縮圖以 base64 內嵌於 `images.js`，不依賴外部圖床。
 
 ## 圖片說明（重要）
 
-角色圖為 Bandai 官方美術圖，但多數經公開粉絲圖床引用（Tama Tracker 的官方圖 WebP、Fandom Wiki 圖），不是 Bandai 官網網域的直接連結——官網圖片 URL 無法批次取得。若圖床失效，圖片會無法顯示，屆時需更換 `data.js` 內的 `img` URL。
-
-例外（頁面上有標明）：
-
-- 蛋：舊圖未取得，暫用示意圖。
-- Myaotchi、Morumotchi、Jemutchi、Bacchi：官方圖鑑未收錄該名稱，使用 Wiki 圖。
-- 森林／南國／冰雪青年期：暫以該領域兒童期圖示意。
+角色圖為 Bandai 官方美術圖（官方 Tama Collection 圖鑑 1600×1600 原圖），縮為 384px WebP 後以 base64 內嵌於 `images.js`，不依賴外部圖床、不會因 hotlink 被擋而破圖。蛋為遊戲內像素蛋圖。Myaotchi／Morumotchi／Jemutchi／Bacchi 為同角色的不同羅馬拼音寫法（Meowtchi／Molmotchi／Gemtchi／Batchi），使用該角色官方圖。
 
 ## 資料來源
 
