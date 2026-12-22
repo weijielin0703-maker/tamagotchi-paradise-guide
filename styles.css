@@ -80,3 +80,26 @@ a{color:#7ad7ff}
 .field-nav{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;gap:7px;padding:9px 0;margin:0 0 12px;background:rgba(29,23,66,.96)}
 .field-nav button{background:#241d4d;color:#fff;border:1px solid #4a3f8f;border-radius:999px;padding:8px 14px;font-size:14px;font-weight:700;cursor:pointer}
 .field-nav button:active{color:#9dff3c;border-color:#9dff3c}
+
+/* guide (merged rules/care/systems) */
+.guide-block{display:flex;gap:14px;align-items:flex-start;background:#241d4d;border:1px solid #372c73;border-radius:14px;padding:12px;margin:0 0 12px}
+.guide-imgs{display:flex;gap:8px;flex:0 0 auto}
+.guide-imgs figure,.food-route figure{margin:0;text-align:center;cursor:pointer}
+.guide-imgs img{width:92px;height:92px;object-fit:contain;display:block}
+.guide-imgs figcaption,.food-route figcaption{font-size:12px;color:#cfc8ff;margin-top:2px;max-width:100px}
+.guide-text{flex:1;min-width:0}
+.guide-text h3{margin-top:2px}
+.tier-chips{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0}
+.tier-chips span{border-radius:999px;color:#fff;font-weight:800;font-size:13px;padding:5px 12px}
+@media(max-width:560px){.guide-block{flex-direction:column}.guide-imgs img{width:76px;height:76px}}
+/* food search */
+.hunt-filter{display:inline-flex;flex-wrap:wrap;gap:7px}
+.hunt-filter button{background:#241d4d;color:#fff;border:1px solid #4a3f8f;border-radius:999px;padding:8px 14px;font-size:14px;font-weight:700;cursor:pointer}
+.hunt-filter button.active{color:#9dff3c;border-color:#9dff3c}
+.food-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.food-card{background:#241d4d;border:1px solid #372c73;border-radius:14px;padding:12px}
+.food-name{font-size:18px;font-weight:800}
+.food-name .pts{color:#ff8fb3;font-size:14px}
+.food-where{color:#cfc8ff;font-size:14px;margin:5px 0 8px}
+.food-route{display:flex;align-items:center;gap:8px}
+.food-route img{width:64px;height:64px;object-fit:contain;display:block}

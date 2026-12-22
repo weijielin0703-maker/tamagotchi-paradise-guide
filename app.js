@@ -11,9 +11,8 @@ function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,m=>({"&":"&amp;",
 function gotCount(){return D.chars.filter(c=>store[c.id]&&store[c.id].got).length}
 function toast(msg){const t=document.createElement("div");t.className="toast";t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),1600)}
 const CHAPTERS=[
- ["versions","主機與版本"],["rules","進化三大法則"],["neon","霓虹星球版"],["routes","養成路線圖"],
- ["atlas","七台機圖鑑"],["egghunt","尋蛋地圖"],["food","食物類別速查"],["care","照護手冊"],
- ["systems","連線與系統"],["lab","大蛋機"],["taiwan","台灣據點"],["codes","商店碼"],["notes","注意事項"]];
+ ["routes","養成路線圖"],["atlas","七台機圖鑑"],["food","食物類別速查"],["egghunt","尋蛋地圖"],
+ ["guide","養成手冊"],["lab","大蛋機"],["codes","商店碼"]];
 let current="routes";
 const nav=document.getElementById("chapters"), app=document.getElementById("app");
 CHAPTERS.forEach(([id,label])=>{
@@ -68,32 +67,43 @@ function matrixHTML(f){
 }
 function section(title,inner){return `<section class="card"><h2>${title}</h2>${inner}</section>`}
 const PAGES={
-versions(){return section("主機與版本",`
-<p>Tamagotchi Paradise 是 Bandai 的彩色螢幕電子雞：A／B／C 三鍵＋天線旋鈕，旋鈕可縮放「宇宙 → 領域 → 角色 → 細胞」四個層級。日本 2025-07-12 發售（¥6,380 含稅），北美 2025-08-01（US$44.99），使用 2 顆 AAA 電池。</p>
-<table><tr><th>機型</th><th>發售</th><th>可養領域／星球</th><th>隱藏角色</th></tr>
-<tr><td>粉紅陸地 Pink Land</td><td>2025-07-12</td><td>陸地／水域／天空</td><td>小龍吉</td></tr>
-<tr><td>藍色水域 Blue Water</td><td>2025-07-12</td><td>陸地／水域／天空</td><td>人魚吉</td></tr>
-<tr><td>紫色天空 Purple Sky</td><td>2025-07-12</td><td>陸地／水域／天空</td><td>獨角吉</td></tr>
-<tr><td>翡翠森林 Jade Forest</td><td>2025-11-22</td><td>森林／陸地／水域</td><td>立龍吉</td></tr>
-<tr><td>橘色南國 Orange Tropics</td><td>2026-07-10</td><td>南國／冰雪／森林</td><td>馬納葉吉</td></tr>
-<tr><td>白色冰川 White Glacier</td><td>2026-07-10</td><td>南國／冰雪／森林</td><td>獨角鯨吉</td></tr>
-<tr><td>霓虹星球 Neon Planets</td><td>2026-11-21</td><td>宇宙星球／新塔麻星球／塔麻星球</td><td>機器兔吉（未完全證實）</td></tr></table>
-<p>每一代：蛋 → 寶寶吉 → 兒童期 → 青年期 → 成體，成體可放生或繁殖下一代；領域／星球等級最高 Lv10。沒有 Tama Arena、Wi-Fi 或手機 App 連動。</p>`)},
-rules(){return section("進化三大法則",`
-<h3>法則一：寶寶期所在領域決定兒童型態</h3>
-<p>寶寶每 15 分鐘得 1 個領域細胞，集滿 4 個同領域細胞後到細胞畫面觸發進化。放著不管約 4 小時以上、沒集滿會變巨型寶寶吉（算成體、不能繁殖）。兒童期換領域停留 1 小時以上，兒童型態會換成新領域、食物細胞清除；青年期後領域鎖定。</p>
-<h3>法則二：兒童期主食決定青年期</h3>
-<p>兒童期約 24 小時。食物分三類加「預設」：同類累積 5 點得 1 個食物細胞圖示（每類最多 4 個），進化時佔最多的一類決定青年型態；沒有一類佔最多、並列或只餵預設飼料 → 走預設欄。青年期後食物不再影響成體。</p>
-<h3>法則三：龍捲風（照顧失誤）決定成體</h3>
-<p>青年期約 24 小時。兒童＋青年累計龍捲風：0 個且飽食、心情各補滿 5 次以上（飯糰、太陽各 5+）＝完美列；0–1 良好；2–5 普通；6+ 疏照顧。龍捲風怎麼來、怎麼消見「照護手冊」。</p>
-<p><span class="tag warn">顯示 bug</span>粉紅／藍色／紫色三機，螢幕上帕塔帕塔青年與皮優皮優青年的名稱互換，食物路線本身沒錯，照本攻略欄位餵即可。</p>`)},
-neon(){return section("霓虹星球版（Neon Planets）",`
-<p>Neon Planets 沒有「霓虹星球」這個星球，它是機型名稱。玩法改成在三顆星球間切換，多了「銀河」層級：</p>
-<ul><li><b>宇宙星球</b>：開局星球，兒童期為銀河崽。</li>
-<li><b>新塔麻星球</b>：銀河 Lv4 解鎖，歷代人氣角色代表。</li>
-<li><b>塔麻星球</b>：銀河 Lv6 解鎖，歷代經典角色；此星球飼料改為麥片。</li></ul>
-<p>兒童期可換星球：停留 1 小時以上兒童型態跟著換、食物細胞清除，換好再餵目標青年食物；青年期後星球鎖定。反覆亂換、細胞混雜可能變巨型寶寶吉，不要來回跳。</p>
-${fieldNav(D.fields.filter(f=>f.devices.includes("neon")))}${D.fields.filter(f=>f.devices.includes("neon")).map(matrixHTML).join("")}`)},
+guide(){
+  const img=id=>`<img loading="lazy" referrerpolicy="no-referrer" src="${esc(imgSrc(byId[id]))}" alt="${esc(byId[id].zh)}">`;
+  const block=(ids,title,body)=>`<div class="guide-block"><div class="guide-imgs">${ids.map(id=>`<figure data-char="${id}">${img(id)}<figcaption>${esc(byId[id].zh)}</figcaption></figure>`).join("")}</div><div class="guide-text"><h3>${title}</h3>${body}</div></div>`;
+  return section("養成手冊（進化三大法則＋照護＋連線與系統）",
+  block(["common-1",D.fields[0].kidId],"法則一：寶寶期所在領域決定兒童型態",
+  `<p>寶寶每 15 分鐘得 1 個領域細胞，集滿 4 個同領域細胞後到細胞畫面觸發進化。放著不管約 4 小時以上、沒集滿會變巨型寶寶吉（算成體、不能繁殖）。</p>
+   <p>兒童期換領域／星球停留 1 小時以上，兒童型態會換成新領域、食物細胞清除；青年期後領域鎖定。霓虹機三顆星球（宇宙／新塔麻／塔麻）也是這樣換，換好再餵目標青年食物，不要來回跳。</p>`)
+  +block([D.fields[0].kidId,D.fields[0].cols[0].youngId],"法則二：兒童期主食決定青年期",
+  `<p>兒童期約 24 小時。食物分三類加「預設」：同類累積 5 點得 1 個食物細胞圖示（每類最多 4 個），進化時佔最多的一類決定青年型態；沒有一類佔最多、並列或只餵預設飼料 → 走預設欄。青年期後食物不再影響成體。</p>
+   <p>想餵哪一類，先到「食物類別速查」搜尋食物，就能看到去哪個星球、火山還是溫泉尋蛋。</p>`)
+  +block([D.fields[0].cols[0].adultIds[0],D.fields[0].cols[0].adultIds[3]],"法則三：龍捲風（照顧失誤）決定成體",
+  `<p>青年期約 24 小時。兒童＋青年累計龍捲風決定成體落在哪一列：</p>
+   <div class="tier-chips"><span class="tier0">0 完美雙錶滿5</span><span class="tier1">0–1 良好</span><span class="tier2">2–5 普通</span><span class="tier3">6+ 疏照顧</span></div>
+   <p>完美列要龍捲風 0，且飯糰（飽食補滿）、太陽（心情補滿）各 5 次以上。</p>
+   <p><span class="tag warn">顯示 bug</span>粉紅／藍色／紫色三機，螢幕上帕塔帕塔青年與皮優皮優青年的名稱互換，食物路線本身沒錯，照本攻略欄位餵即可。</p>`)
+  +block(["egg"],"照護：睡眠",
+  `<ul><li>就寢時間可設定 19:00–21:59；<b>22:00 自動睡</b>。</li>
+   <li>睡著後要等早上：<b>06:00 後可手動喚醒</b>，<b>10:00 自動醒</b>。</li></ul>`)
+  +block(["common-2"],"照護：龍捲風怎麼來、怎麼消",
+  `<ul><li>飽食或心情歸零會呼叫；<b>呼叫後不理滿 15 分鐘，+1 個龍捲風</b>。</li>
+   <li>想刷龍捲風：把該錶只補 1 格、等它再歸零呼叫、再不理滿 15 分鐘，逐個累積；兒童＋青年合併計算，不會因進化歸零，顯示最多 6 個。</li>
+   <li>消除：Egg Hunt 湊 9 顆蛋的 <b>Golden Peach（黃金桃）可消 1 個龍捲風</b>（心情 +20），商店買不到，留著當保險。</li>
+   <li>生病不理也可能算失誤，但不要用這招：同一階段生病 5 次會死亡。</li></ul>`)
+  +block([D.fields[6].kidId,D.fields[6].secretId],"照護：生病與其他",
+  `<ul><li>失誤後有機率生病（社群資料約 30–35%）；大便累積 6 坨也可能生病，記得清理（可轉生質燃料）。</li>
+   <li>在細胞畫面治療；Cheerful Popcorn Vitamin 可預防下一次失誤後生病。</li>
+   <li>托育（Shirotama）300G，顧到 19:00，離開太久時用。</li>
+   <li>小遊戲補心情；Lab 小遊戲賺 Gotchi Points；商店有特價日，食物與玩具半價。</li>
+   <li>彩色果汁、烹飪、戶外玩具與裝飾在商店／料理系統取得；死亡後成為 Tama Star。</li></ul>`)
+  +block([D.fields[7].kidId,D.fields[8].kidId],"連線與系統",
+  `<ul><li><b>實體連線</b>：兩台 Paradise 對接 Playdate，好感度累積到 4 顆心才能繁殖（第一次見面不行）。</li>
+   <li><b>基因</b>：只遺傳眼睛與體色；Lab Help 可用 4 隻純種嘗試繁殖，每天最多 3 次；New Egg 會丟棄基因。</li>
+   <li><b>天敵／獵物</b>關係會影響連線互動。</li>
+   <li><b>Link Play</b>（射擊／曲棍球）只有南國／冰川／霓虹機型。</li>
+   <li>不相容 Uni 與舊世代 Connection；沒有 Wi-Fi、Tamaverse 或 App。</li>
+   <li><b>密碼輸入</b>：商店碼在 Lab Mode（長按旋鈕）→ Shop → Shop Code；實驗室密碼在 Lab Mode → Lab Log → Microscope → Lab Code。商店碼解鎖的是「可購買資格」，仍要用 Gotchi Points 買。</li></ul>`)
+  )},
 routes(){return section("養成路線圖（進化路線矩陣）",
 `<p>每個領域／星球一張矩陣：欄＝兒童期主食類別（含尋蛋地點與食物點數），列＝照顧等級。點任一角色看詳細面板。</p>`+fieldNav(D.fields)+
 D.fields.map(matrixHTML).join(""))},
@@ -115,67 +125,59 @@ egghunt(){return section("尋蛋地圖（Egg Hunt）",`
 <li>同類累積 5 點＝1 個食物細胞圖示；兒童期只要目標類別圖示最多即可，之後可改餵便宜飼料。</li>
 <li><b>Golden Peach（黃金桃）</b>：湊滿 9 顆蛋的獎勵，心情 +20 並消除 1 個龍捲風；商店買不到，留著當保險。</li></ul>
 ${D.fields.map(f=>`<h3>${esc(f.zh)}</h3><ul>${f.cols.filter(c=>c.foods.length).map(c=>`<li><b>${esc(c.cat)}</b>（${esc(c.hunt)}）：${c.foods.map(x=>`${x[0]} ${esc(x[1])} ${esc(x[2])}`).join("、")}</li>`).join("")}</ul>`).join("")}`)},
-food(){return section("食物類別速查",`
-<p>食物只在兒童期影響進化。5 點＝1 個食物細胞圖示，每類最多 4 個；佔最多的一類決定青年期，並列或無主導走預設欄。</p>
-<table><tr><th>領域／星球</th><th>類別（尋蛋地點）</th><th>食物與點數</th><th>青年期</th></tr>
-${D.fields.map(f=>f.cols.map(c=>`<tr><td>${esc(f.zh)}</td><td>${esc(c.cat)}${c.hunt?`（${esc(c.hunt)}）`:""}</td>
-<td>${c.foods.length?c.foods.map(x=>`${x[0]} ${esc(x[1])} ${esc(x[2])}`).join("、"):"預設飼料／混合餵食"}</td>
-<td>${esc(byId[c.youngId].zh)}</td></tr>`).join("")).join("")}
-</table>`)},
-care(){return section("照護手冊",`
-<h3>睡眠</h3><ul>
-<li>就寢時間可設定 19:00–21:59；<b>22:00 自動睡</b>。</li>
-<li>睡著後要等早上：<b>06:00 後可手動喚醒</b>，<b>10:00 自動醒</b>。</li></ul>
-<h3>龍捲風（照顧失誤）</h3><ul>
-<li>飽食或心情歸零會呼叫；<b>呼叫後不理滿 15 分鐘，+1 個龍捲風</b>。</li>
-<li>想刷龍捲風：把該錶只補 1 格、等它再歸零呼叫、再不理滿 15 分鐘，逐個累積；兒童＋青年合併計算，不會因進化歸零，顯示最多 6 個。</li>
-<li>完美列需要龍捲風 0，且飯糰（飽食補滿）、太陽（心情補滿）各 5 次以上。</li>
-<li>消除：Egg Hunt 湊 9 顆蛋的 <b>Golden Peach 可消 1 個龍捲風</b>（心情 +20）。</li>
-<li>生病不理也可能算失誤，但不要用這招：同一階段生病 5 次會死亡。</li></ul>
-<h3>生病與其他</h3><ul>
-<li>失誤後有機率生病（社群資料約 30–35%）；大便累積 6 坨也可能生病，記得清理（可轉生質燃料）。</li>
-<li>在細胞畫面治療；Cheerful Popcorn Vitamin 可預防下一次失誤後生病。</li>
-<li>托育（Shirotama）300G，顧到 19:00，離開太久時用。</li>
-<li>小遊戲補心情；Lab 小遊戲賺 Gotchi Points；商店有特價日，食物與玩具半價。</li>
-<li>彩色果汁、烹飪、戶外玩具與裝飾在商店／料理系統取得；死亡後成為 Tama Star。</li></ul>`)},
-systems(){return section("連線與系統",`
-<ul>
-<li><b>實體連線</b>：兩台 Paradise 對接 Playdate，好感度累積到 4 顆心才能繁殖（第一次見面不行）。</li>
-<li><b>基因</b>：只遺傳眼睛與體色；Lab Help 可用 4 隻純種嘗試繁殖，每天最多 3 次；New Egg 會丟棄基因。</li>
-<li><b>天敵／獵物</b>關係會影響連線互動。</li>
-<li><b>Link Play</b>（射擊／曲棍球）只有南國／冰川／霓虹機型。</li>
-<li>不相容 Uni 與舊世代 Connection；沒有 Wi-Fi、Tamaverse 或 App。</li>
-<li><b>密碼輸入</b>：商店碼在 Lab Mode（長按旋鈕）→ Shop → Shop Code；實驗室密碼在 Lab Mode → Lab Log → Microscope → Lab Code。商店碼解鎖的是「可購買資格」，仍要用 Gotchi Points 買。</li></ul>`)},
+food(){
+  return section("食物類別速查（可搜尋）",`
+  <p>搜尋食物名稱，就能看到要去哪個領域／星球、火山還是溫泉尋蛋，以及會養出哪隻青年期。食物只在兒童期影響進化：同類 5 點＝1 個食物細胞圖示，每類最多 4 個，佔最多的一類決定青年期。</p>
+  <div class="toolbar"><input type="search" id="food-q" placeholder="搜尋食物，例如：蘋果、閃亮果實、肉">
+  <span class="hunt-filter"><button type="button" data-hunt="" class="active">全部</button><button type="button" data-hunt="火山尋蛋">🌋 火山</button><button type="button" data-hunt="溫泉尋蛋">♨️ 溫泉</button><button type="button" data-hunt="兩邊都有">兩邊都有</button></span></div>
+  <p class="progress" id="food-count"></p>
+  <div id="food-grid" class="food-grid"></div>`);
+},
 lab(){return section("大蛋機（Lab Tama／My Lab）",`
 <p>Lab Tama 是店頭大蛋機：輸入實驗室密碼可看該角色的細胞資訊（養成提示）；密碼輸到沒有該角色的機型會顯示 No Data 並給 50G（每天一次）。</p>
 <p>My Lab Tamagotchi（大蛋機家用版）可模擬外觀（身體／眼睛／體色組合），把 Special Food 傳到 Neon Planets，在指定星球、指定兩個成長期餵食，有機會養出模擬角色（含隱藏角色）。基因角色不在本圖鑑 199 項內。</p>
-<p>台灣據點見「台灣據點」章節；實驗室密碼 22 組見「商店碼」章節下半部。</p>`)},
-taiwan(){return section("台灣 Lab Tama 據點（5 處）",`
-<p>以下為查證過的台灣據點，<b>出發前請先電話確認</b>機台是否還在、是否營業。</p>
-<table><tr><th>據點</th><th>備註</th></tr>
-<tr><td>台北車站</td><td>出發前電話確認</td></tr>
-<tr><td>微風紀伊國屋</td><td>出發前電話確認</td></tr>
-<tr><td>台中</td><td>出發前電話確認</td></tr>
-<tr><td>台南府前</td><td>出發前電話確認</td></tr>
-<tr><td>高雄車站</td><td>出發前電話確認</td></tr></table>
-<p>網路上流傳的台北三創、台中 LaLaport、高雄夢時代查無確認，未列入。</p>`)},
+<p>實驗室密碼 22 組見「商店碼」章節下半部。</p>`)},
 codes(){
   return section("兌換碼：商店碼 116 組＋實驗室密碼 22 組",`
   <p>內文區分：<b>商店碼</b>（8 位數字，解鎖商店物品，含 3 組聯名碼）與<b>實驗室密碼</b>（英數 8 碼，看角色細胞）。點卡片複製。</p>
   <div class="toolbar"><input type="search" id="code-q" placeholder="搜尋物品／角色／碼"></div>
   <h3>商店碼（116 組）</h3><div id="shop-grid" class="code-grid"></div>
   <h3>實驗室密碼（22 組）</h3><div id="lab-grid" class="code-grid"></div>`);
-},
-notes(){return section("注意事項／未證實情報",`
-<ul>
-<li>中文名為社群非官方譯名，少數為暫譯；英文名部分為日文羅馬拼音，可能與官方英文名不同。</li>
-<li>毛蓬蓬欄 Milktchi／Neliatchi 順序未確認，照現有攻略寫法並已標明。</li>
-<li>機器兔吉（Mimimimitchi）取得條件未完全證實。</li>
-<li>新塔麻星球 Myaotchi／Morumotchi／Jemutchi／Bacchi 為同角色的不同羅馬拼音寫法（Meowtchi／Molmotchi／Gemtchi／Batchi）。</li>
-<li>商店碼為社群彙整：部分碼只適用南國／冰川／霓虹機型，卡片備註有寫；另有來源列 Kuchipatchi 實驗室密碼 C1X9 FUKR，未證實，未列入 22 組。</li>
-<li>生病機率、尋蛋機率等數字為社群估計，非官方公布。</li>
-<li>本站角色圖為官方美術圖縮圖，內嵌於網站檔案，不依賴外部圖床。</li></ul>`)}
+}
 };
+function renderFood(){
+  const q=(document.getElementById("food-q").value||"").trim().toLowerCase();
+  const hunt=document.querySelector(".hunt-filter button.active").dataset.hunt;
+  const rows=[];
+  D.fields.forEach(f=>f.cols.forEach(c=>{
+    const young=byId[c.youngId], kid=byId[f.kidId];
+    if(c.foods.length){
+      c.foods.forEach(([icon,name,pts])=>rows.push({icon,name,pts,f,c,young,kid}));
+    }else{
+      rows.push({icon:"🍚",name:"預設飼料",pts:"",f,c,young,kid});
+    }
+  }));
+  const list=rows.filter(r=>{
+    if(hunt&&r.c.hunt!==hunt)return false;
+    if(!q)return true;
+    return [r.name,r.c.cat,r.f.zh,r.f.en,r.young.zh,r.young.en,r.kid.zh].join(" ").toLowerCase().includes(q);
+  });
+  document.getElementById("food-count").textContent=list.length+" 筆";
+  const g=document.getElementById("food-grid");
+  g.innerHTML=list.length?list.map(r=>{
+    const huntCls=r.c.hunt.includes("火山")?"volcano":r.c.hunt.includes("溫泉")?"spring":r.c.hunt?"both":"";
+    const huntLabel=r.c.hunt==="火山尋蛋"?"🌋 火山尋蛋":r.c.hunt==="溫泉尋蛋"?"♨️ 溫泉尋蛋":r.c.hunt||"不用尋蛋";
+    return `<div class="food-card">
+      <div class="food-name">${r.icon} ${esc(r.name)} ${r.pts?`<span class="pts">${esc(r.pts)} 點</span>`:""}</div>
+      <div class="food-where"><b>${esc(r.f.zh)}</b> · ${esc(r.c.cat)} <span class="hunt ${huntCls}">${huntLabel}</span></div>
+      <div class="food-route">
+        <figure data-char="${r.kid.id}"><img loading="lazy" referrerpolicy="no-referrer" src="${esc(imgSrc(r.kid))}" alt="${esc(r.kid.zh)}"><figcaption>${esc(r.kid.zh)}（兒童）</figcaption></figure>
+        <span>→</span>
+        <figure data-char="${r.young.id}"><img loading="lazy" referrerpolicy="no-referrer" src="${esc(imgSrc(r.young))}" alt="${esc(r.young.zh)}"><figcaption>${esc(r.young.zh)}（青年）</figcaption></figure>
+      </div></div>`;
+  }).join(""):"<p>找不到這種食物，換個關鍵字試試。</p>";
+  bindChars(g);
+}
 function renderAtlas(){
   const q=(document.getElementById("q").value||"").toLowerCase();
   const dev=document.getElementById("f-device").value, fld=document.getElementById("f-field").value, stg=document.getElementById("f-stage").value;
@@ -222,6 +224,12 @@ function render(){
     });renderAtlas();
   }
   if(current==="codes"){document.getElementById("code-q").addEventListener("input",renderCodes);renderCodes();}
+  if(current==="food"){
+    document.getElementById("food-q").addEventListener("input",renderFood);
+    app.querySelectorAll(".hunt-filter button").forEach(b=>b.onclick=()=>{
+      app.querySelectorAll(".hunt-filter button").forEach(x=>x.classList.toggle("active",x===b));renderFood();
+    });renderFood();
+  }
 }
 function openDetail(id){
   const c=byId[id]; if(!c)return;
