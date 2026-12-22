@@ -68,35 +68,34 @@ function matrixHTML(f){
 function section(title,inner){return `<section class="card"><h2>${title}</h2>${inner}</section>`}
 const PAGES={
 guide(){
-  const img=id=>`<img loading="lazy" referrerpolicy="no-referrer" src="${esc(imgSrc(byId[id]))}" alt="${esc(byId[id].zh)}">`;
-  const block=(ids,title,body)=>`<div class="guide-block"><div class="guide-imgs">${ids.map(id=>`<figure data-char="${id}">${img(id)}<figcaption>${esc(byId[id].zh)}</figcaption></figure>`).join("")}</div><div class="guide-text"><h3>${title}</h3>${body}</div></div>`;
+  const block=(icon,color,title,body)=>`<div class="guide-block"><h3 class="guide-title ${color}"><span class="guide-badge">${icon}</span><span>${title}</span></h3><div class="guide-text">${body}</div></div>`;
   return section("養成手冊（進化三大法則＋照護＋連線與系統）",
-  block(["common-1",D.fields[0].kidId],"法則一：寶寶期所在領域決定兒童型態",
+  block("1","gt-pink","法則一：寶寶期所在領域決定兒童型態",
   `<p>寶寶每 15 分鐘得 1 個領域細胞，集滿 4 個同領域細胞後到細胞畫面觸發進化。放著不管約 4 小時以上、沒集滿會變巨型寶寶吉（算成體、不能繁殖）。</p>
    <p>兒童期換領域／星球停留 1 小時以上，兒童型態會換成新領域、食物細胞清除；青年期後領域鎖定。霓虹機三顆星球（宇宙／新塔麻／塔麻）也是這樣換，換好再餵目標青年食物，不要來回跳。</p>`)
-  +block([D.fields[0].kidId,D.fields[0].cols[0].youngId],"法則二：兒童期主食決定青年期",
+  +block("2","gt-blue","法則二：兒童期主食決定青年期",
   `<p>兒童期約 24 小時。食物分三類加「預設」：同類累積 5 點得 1 個食物細胞圖示（每類最多 4 個），進化時佔最多的一類決定青年型態；沒有一類佔最多、並列或只餵預設飼料 → 走預設欄。青年期後食物不再影響成體。</p>
    <p>想餵哪一類，先到「食物類別速查」搜尋食物，就能看到去哪個星球、火山還是溫泉尋蛋。</p>`)
-  +block([D.fields[0].cols[0].adultIds[0],D.fields[0].cols[0].adultIds[3]],"法則三：龍捲風（照顧失誤）決定成體",
+  +block("3","gt-purple","法則三：龍捲風（照顧失誤）決定成體",
   `<p>青年期約 24 小時。兒童＋青年累計龍捲風決定成體落在哪一列：</p>
    <div class="tier-chips"><span class="tier0">0 完美雙錶滿5</span><span class="tier1">0–1 良好</span><span class="tier2">2–5 普通</span><span class="tier3">6+ 疏照顧</span></div>
    <p>完美列要龍捲風 0，且飯糰（飽食補滿）、太陽（心情補滿）各 5 次以上。</p>
    <p><span class="tag warn">顯示 bug</span>粉紅／藍色／紫色三機，螢幕上帕塔帕塔青年與皮優皮優青年的名稱互換，食物路線本身沒錯，照本攻略欄位餵即可。</p>`)
-  +block(["egg"],"照護：睡眠",
+  +block("🌙","gt-navy","照護：睡眠",
   `<ul><li>就寢時間可設定 19:00–21:59；<b>22:00 自動睡</b>。</li>
    <li>睡著後要等早上：<b>06:00 後可手動喚醒</b>，<b>10:00 自動醒</b>。</li></ul>`)
-  +block(["common-2"],"照護：龍捲風怎麼來、怎麼消",
+  +block("🌪","gt-teal","照護：龍捲風怎麼來、怎麼消",
   `<ul><li>飽食或心情歸零會呼叫；<b>呼叫後不理滿 15 分鐘，+1 個龍捲風</b>。</li>
    <li>想刷龍捲風：把該錶只補 1 格、等它再歸零呼叫、再不理滿 15 分鐘，逐個累積；兒童＋青年合併計算，不會因進化歸零，顯示最多 6 個。</li>
    <li>消除：Egg Hunt 湊 9 顆蛋的 <b>Golden Peach（黃金桃）可消 1 個龍捲風</b>（心情 +20），商店買不到，留著當保險。</li>
    <li>生病不理也可能算失誤，但不要用這招：同一階段生病 5 次會死亡。</li></ul>`)
-  +block([D.fields[6].kidId,D.fields[6].secretId],"照護：生病與其他",
+  +block("🩹","gt-green","照護：生病與其他",
   `<ul><li>失誤後有機率生病（社群資料約 30–35%）；大便累積 6 坨也可能生病，記得清理（可轉生質燃料）。</li>
    <li>在細胞畫面治療；Cheerful Popcorn Vitamin 可預防下一次失誤後生病。</li>
    <li>托育（Shirotama）300G，顧到 19:00，離開太久時用。</li>
    <li>小遊戲補心情；Lab 小遊戲賺 Gotchi Points；商店有特價日，食物與玩具半價。</li>
    <li>彩色果汁、烹飪、戶外玩具與裝飾在商店／料理系統取得；死亡後成為 Tama Star。</li></ul>`)
-  +block([D.fields[7].kidId,D.fields[8].kidId],"連線與系統",
+  +block("🔗","gt-orange","連線與系統",
   `<ul><li><b>實體連線</b>：兩台 Paradise 對接 Playdate，好感度累積到 4 顆心才能繁殖（第一次見面不行）。</li>
    <li><b>基因</b>：只遺傳眼睛與體色；Lab Help 可用 4 隻純種嘗試繁殖，每天最多 3 次；New Egg 會丟棄基因。</li>
    <li><b>天敵／獵物</b>關係會影響連線互動。</li>

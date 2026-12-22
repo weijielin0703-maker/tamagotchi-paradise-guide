@@ -1,13 +1,13 @@
 *{box-sizing:border-box}
 html,body{margin:0;padding:0;background:#14102b;color:#f2efff;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
 body{max-width:1100px;margin:0 auto;padding:12px 10px 40px;overflow-x:hidden}
-h1{font-size:26px;margin:10px 4px 4px}
+h1{font-size:27px;margin:10px 4px 4px;font-family:"Zen Maru Gothic","M PLUS Rounded 1c","Noto Sans TC",sans-serif;font-weight:900;letter-spacing:.02em}
 .sub{color:#b9b3e6;margin:0 4px 12px;font-size:14px}
 #chapters{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 16px}
-#chapters button{background:#241d4d;color:#fff;border:1px solid #4a3f8f;border-radius:999px;padding:9px 16px;font-size:15px;cursor:pointer}
+#chapters button{font-family:"Zen Maru Gothic","M PLUS Rounded 1c","Noto Sans TC",sans-serif;font-weight:700;background:#241d4d;color:#fff;border:1px solid #4a3f8f;border-radius:999px;padding:9px 16px;font-size:15px;cursor:pointer}
 #chapters button.active{color:#9dff3c;border-color:#9dff3c;font-weight:700}
 section.card{background:#1d1742;border:1px solid #372c73;border-radius:16px;padding:16px;margin:0 0 16px}
-section.card h2{margin:0 0 10px;font-size:21px}
+section.card h2{margin:0 0 14px;font-size:22px;font-family:"Zen Maru Gothic","M PLUS Rounded 1c","Noto Sans TC",sans-serif;font-weight:900;display:inline-block;padding:7px 18px;border:2px dashed #8f7bff;border-radius:999px;background:linear-gradient(90deg,#2c2166,#3a2a7d);box-shadow:0 3px 0 #120d2e}
 section.card h3{margin:16px 0 8px;font-size:17px;color:#cfc8ff}
 p,li{line-height:1.65;font-size:15px}
 table{border-collapse:collapse;width:100%;font-size:14px}
@@ -82,16 +82,21 @@ a{color:#7ad7ff}
 .field-nav button:active{color:#9dff3c;border-color:#9dff3c}
 
 /* guide (merged rules/care/systems) */
-.guide-block{display:flex;gap:14px;align-items:flex-start;background:#241d4d;border:1px solid #372c73;border-radius:14px;padding:12px;margin:0 0 12px}
-.guide-imgs{display:flex;gap:8px;flex:0 0 auto}
-.guide-imgs figure,.food-route figure{margin:0;text-align:center;cursor:pointer}
-.guide-imgs img{width:92px;height:92px;object-fit:contain;display:block}
-.guide-imgs figcaption,.food-route figcaption{font-size:12px;color:#cfc8ff;margin-top:2px;max-width:100px}
-.guide-text{flex:1;min-width:0}
-.guide-text h3{margin-top:2px}
-.tier-chips{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0}
-.tier-chips span{border-radius:999px;color:#fff;font-weight:800;font-size:13px;padding:5px 12px}
-@media(max-width:560px){.guide-block{flex-direction:column}.guide-imgs img{width:76px;height:76px}}
+/* guide: framed cute titles, no side character art */
+.guide-block{background:#241d4d;border:1px solid #372c73;border-radius:18px;padding:14px 16px 6px;margin:0 0 14px}
+.guide-title{display:flex;align-items:center;gap:10px;margin:0 0 10px;padding:8px 16px 8px 8px;border-radius:999px;border:2px solid;font-family:"Zen Maru Gothic","M PLUS Rounded 1c","Noto Sans TC",sans-serif;font-weight:900;font-size:18px;letter-spacing:.03em;color:#fff;box-shadow:0 3px 0 rgba(0,0,0,.35);width:fit-content;max-width:100%}
+.guide-badge{flex:0 0 auto;width:34px;height:34px;border-radius:50%;background:#fff;color:#241d4d;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:900;border:2px dashed rgba(36,29,77,.45)}
+.gt-pink{background:linear-gradient(90deg,#ff5f9e,#ff8fb8);border-color:#ffc2d9}
+.gt-blue{background:linear-gradient(90deg,#2e9bff,#5fc4ff);border-color:#bfe6ff}
+.gt-purple{background:linear-gradient(90deg,#8b5cf6,#b388ff);border-color:#ddc9ff}
+.gt-navy{background:linear-gradient(90deg,#3b4a9e,#5a6fd6);border-color:#aab8ff}
+.gt-teal{background:linear-gradient(90deg,#0ea5a4,#2dd4bf);border-color:#99f6e4}
+.gt-green{background:linear-gradient(90deg,#3fae4a,#7ed957);border-color:#c6f2b8}
+.gt-orange{background:linear-gradient(90deg,#f59e0b,#fbbf24);border-color:#fde68a}
+.guide-text{padding:0 4px}
+.food-route figure{margin:0;text-align:center;cursor:pointer}
+.food-route figcaption{font-size:12px;color:#cfc8ff;margin-top:2px;max-width:100px}
+@media(max-width:560px){.guide-title{font-size:16px}.guide-badge{width:30px;height:30px;font-size:15px}}
 /* food search */
 .hunt-filter{display:inline-flex;flex-wrap:wrap;gap:7px}
 .hunt-filter button{background:#241d4d;color:#fff;border:1px solid #4a3f8f;border-radius:999px;padding:8px 14px;font-size:14px;font-weight:700;cursor:pointer}
