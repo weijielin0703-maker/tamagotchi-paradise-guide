@@ -33,9 +33,11 @@ function bindChars(root){
 }
 const NEON_FIELDS=["cosmic","newtama","tama"];
 function fieldNav(fields){
-  return `<nav class="field-nav" aria-label="各區域進化路線快速前往">${fields.map(f=>NEON_FIELDS.includes(f.id)
-    ?`<button type="button" class="neon-btn" data-jump="field-${f.id}"><span>${esc(f.zh)}</span><small>霓虹星球機</small></button>`
-    :`<button type="button" data-jump="field-${f.id}">${esc(f.zh)}</button>`).join("")}</nav>`;
+  const icons=window.TAMA_DEVICE_ICONS||{};
+  const iconFor=id=>NEON_FIELDS.includes(id)?icons.neon:icons[id];
+  return `<nav class="field-nav" aria-label="各區域進化路線快速前往">${fields.map(f=>{const ic=iconFor(f.id);const img=ic?`<img class="field-icon" src="${ic}" alt="">`:"";return NEON_FIELDS.includes(f.id)
+    ?`<button type="button" class="neon-btn" data-jump="field-${f.id}">${img}<span>${esc(f.zh)}</span><small>霓虹星球機</small></button>`
+    :`<button type="button" data-jump="field-${f.id}">${img}${esc(f.zh)}</button>`}).join("")}</nav>`;
 }
 function matrixHTML(f){
   const tiers=[["0 完美雙錶滿5","tier0"],["0–1 良好","tier1"],["2–5 普通","tier2"],["6+ 疏照顧","tier3"]];

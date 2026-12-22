@@ -191,3 +191,6 @@ table{color:#3d2b5c}th{background:#f3efff}th,td{border-color:#e3d9ff}
 .official-logo{width:min(300px,72vw);display:block;margin:6px auto 0;filter:drop-shadow(0 3px 0 rgba(255,143,179,.4))}
 
 .guide-title,.guide-title span{color:#fff!important;text-shadow:0 1.5px 0 rgba(0,0,0,.35)}
+
+.field-nav button{display:inline-flex;align-items:center;gap:6px}
+.field-icon{width:30px;height:30px;object-fit:contain;border-radius:50%}
