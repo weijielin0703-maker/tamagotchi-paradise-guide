@@ -260,3 +260,9 @@ table{color:#3d2b5c}th{background:#f3efff}th,td{border-color:#e3d9ff}
   #to-top{right:12px;bottom:16px}
   footer{font-size:12.5px}
 }
+
+.guide-title .guide-badge{color:#241d4d!important;text-shadow:none}
+.img-overlay{position:fixed;inset:0;z-index:200;background:rgba(20,16,40,.92);overflow:auto;-webkit-overflow-scrolling:touch;padding:16px;box-sizing:border-box}
+.img-overlay img{display:block;width:220%;max-width:none;margin:40px auto 16px;border-radius:12px;background:#fff}
+@media(min-width:768px){.img-overlay img{width:auto;max-width:95vw}}
+.img-overlay-close{position:fixed;top:14px;right:14px;z-index:201;background:#fff;color:#241d4d;border:none;border-radius:999px;padding:10px 18px;font-size:16px;font-weight:700}

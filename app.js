@@ -91,7 +91,7 @@ guide(){
   +block("🌙","gt-navy","照護：睡眠",
   `<ul><li>就寢時間可設定 19:00–21:59；<b>22:00 自動睡</b>。</li>
    <li>睡著後要等早上：<b>06:00 後可手動喚醒</b>，<b>10:00 自動醒</b>。</li></ul>`)
-  +block("🌪","gt-teal","照護：龍捲風怎麼來、怎麼消",
+  +block('<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00695c" stroke-width="2.4" stroke-linecap="round"><path d="M3 5h18M6 9h13M9 13h9M11 17h6M12 21h3"/></svg>',"gt-teal","照護：龍捲風怎麼來、怎麼消",
   `<ul><li>飽食或心情歸零會呼叫；<b>呼叫後不理滿 15 分鐘，+1 個龍捲風</b>。</li>
    <li>想刷龍捲風：把該錶只補 1 格、等它再歸零呼叫、再不理滿 15 分鐘，逐個累積；兒童＋青年合併計算，不會因進化歸零，顯示最多 6 個。</li>
    <li>消除：Egg Hunt 湊 9 顆蛋的 <b>Golden Peach（黃金桃）可消 1 個龍捲風</b>（心情 +20），商店買不到，留著當保險。</li>
@@ -203,7 +203,7 @@ lab(){
    <li><b>microSD 更新</b>：支援 2GB～32GB microSD／microSDHC，超過不支援；插卡時金屬端子面朝上，推到底聽到喀噠聲，取出先推入占位卡彈出再換真卡。更新方式看官方網站。</li>
    <li><b>遇到問題</b>：無法通訊就牢固連接兩台通訊接口並保持到結束；出現電池吉畫面請家人幫忙換電池；不懂 Paradise 操作看 Paradise 一側的培育指南。</li>
    <li><b>用戶資訊</b>：研究員卡片（名字、生日、研究員等級，A 查看星球情況）與裝飾道具都在這裡。</li></ul>`)
-   +block("👑","g-orange","店頭 Lab Tama 限定：Royal Kingdom（2026-11-20 起）",`
+   +block("👑","gt-orange","店頭 Lab Tama 限定：Royal Kingdom（2026-11-20 起）",`
    <p>這不是商店碼、也不是大蛋機（My Lab）的內容，而是<b>店頭大型機台 Lab Tama</b> 的期間主題 <b>Royal Kingdom 王國</b>，2026-11-20 起取代 Pacific Island。帶你的 Paradise 去有 Lab Tama 的店（台灣據點見下），把主機接上機台通訊就能拿限定物品，<b>不用輸入任何碼</b>。</p>
    <ul><li><b>Dance Party 小遊戲</b>（收集玫瑰、躲其他舞者；按住 A 順時針轉、B 逆時針轉）：集 1 朵玫瑰＝Impressive Beard 帥氣鬍子，2–3 朵＝Royal Cape 王族披風，4–5 朵＝Party Tiara 派對皇冠。想全收集要分三趟瞄準不同朵數。</li>
    <li><b>物品下載</b>：Luxury Bath 豪華浴缸、Princess Bed 公主床、Royal Dance Stage 王族舞池，另有食物 High-Grade Melon 高級哈密瓜、Hors d'oeuvre 開胃菜，接上機台直接下載。</li>
@@ -290,7 +290,7 @@ function render(){
   nav.querySelectorAll("button").forEach(b=>b.classList.toggle("active",b.dataset.id===current));
   app.innerHTML=PAGES[current]();
   bindChars(app);
-  app.querySelectorAll(".lab-chart img").forEach(im=>im.onclick=()=>im.parentElement.classList.toggle("zoom"));
+  app.querySelectorAll(".lab-chart img").forEach(im=>im.onclick=()=>{const o=document.createElement("div");o.className="img-overlay";o.innerHTML=`<img src="${im.src}" alt=""><button type="button" class="img-overlay-close">✕ 關閉</button>`;o.onclick=()=>o.remove();document.body.appendChild(o)});
   app.querySelectorAll("[data-jump]").forEach(b=>b.onclick=()=>{
     const el=document.getElementById(b.dataset.jump);
     if(el)el.scrollIntoView({behavior:"smooth",block:"start"});
