@@ -22,7 +22,7 @@ function charCard(c){
   const got=store[c.id]&&store[c.id].got;
   return `<div class="char" data-char="${c.id}" role="button" tabindex="0">
     ${got?'<span class="got">✓</span>':""}
-    <img loading="lazy" src="${esc(c.img)}" alt="${esc(c.zh)}">
+    <img loading="lazy" referrerpolicy="no-referrer" src="${esc(c.img)}" alt="${esc(c.zh)}">
     <div class="zh">${esc(c.zh)}</div><div class="en">${esc(c.en)}</div><div class="jp">${esc(c.jp)}</div></div>`;
 }
 function bindChars(root){
@@ -30,9 +30,12 @@ function bindChars(root){
     el.addEventListener("click",()=>openDetail(el.dataset.char));
   });
 }
+function fieldNav(fields){
+  return `<nav class="field-nav" aria-label="各區域進化路線快速前往">${fields.map(f=>`<button type="button" data-jump="field-${f.id}">${esc(f.zh)}</button>`).join("")}</nav>`;
+}
 function matrixHTML(f){
   const tiers=[["0 完美雙錶滿5","tier0"],["0–1 良好","tier1"],["2–5 普通","tier2"],["6+ 疏照顧","tier3"]];
-  let h=`<div class="matrix-wrap"><h3>${esc(f.zh)}（${esc(f.en)}）進化路線矩陣</h3>
+  let h=`<div class="matrix-wrap" id="field-${f.id}"><h3>${esc(f.zh)}（${esc(f.en)}）進化路線矩陣</h3>
   <div class="young-row"><span>兒童期：</span>${charCard(byId[f.kidId])}<span>青年期依欄位主食決定 ↓</span></div>
   <div class="matrix"><div class="m-corner">兒童期主食</div>`;
   f.cols.forEach(col=>{
@@ -51,7 +54,7 @@ function matrixHTML(f){
     h+=`<div class="m-rowlabel ${tiers[t][1]}">${tiers[t][0]}</div>`;
     f.cols.forEach((col,ci)=>{
       const c=byId[col.adultIds[t]];
-      h+=`<div class="m-cell col${ci}" data-char="${c.id}"><img loading="lazy" src="${esc(c.img)}" alt="${esc(c.zh)}">
+      h+=`<div class="m-cell col${ci}" data-char="${c.id}"><img loading="lazy" referrerpolicy="no-referrer" src="${esc(c.img)}" alt="${esc(c.zh)}">
       <div class="zh">${esc(c.zh)}</div><div class="en">${esc(c.en)}</div></div>`;
     });
   }
@@ -88,9 +91,9 @@ neon(){return section("霓虹星球版（Neon Planets）",`
 <li><b>新塔麻星球</b>：銀河 Lv4 解鎖，歷代人氣角色代表。</li>
 <li><b>塔麻星球</b>：銀河 Lv6 解鎖，歷代經典角色；此星球飼料改為麥片。</li></ul>
 <p>兒童期可換星球：停留 1 小時以上兒童型態跟著換、食物細胞清除，換好再餵目標青年食物；青年期後星球鎖定。反覆亂換、細胞混雜可能變巨型寶寶吉，不要來回跳。</p>
-${D.fields.filter(f=>f.devices.includes("neon")).map(matrixHTML).join("")}`)},
+${fieldNav(D.fields.filter(f=>f.devices.includes("neon")))}${D.fields.filter(f=>f.devices.includes("neon")).map(matrixHTML).join("")}`)},
 routes(){return section("養成路線圖（進化路線矩陣）",
-`<p>每個領域／星球一張矩陣：欄＝兒童期主食類別（含尋蛋地點與食物點數），列＝照顧等級。點任一角色看詳細面板。</p>`+
+`<p>每個領域／星球一張矩陣：欄＝兒童期主食類別（含尋蛋地點與食物點數），列＝照顧等級。點任一角色看詳細面板。</p>`+fieldNav(D.fields)+
 D.fields.map(matrixHTML).join(""))},
 atlas(){
   return section("七台機圖鑑（199 項）",`
@@ -207,6 +210,10 @@ function render(){
   nav.querySelectorAll("button").forEach(b=>b.classList.toggle("active",b.dataset.id===current));
   app.innerHTML=PAGES[current]();
   bindChars(app);
+  app.querySelectorAll("[data-jump]").forEach(b=>b.onclick=()=>{
+    const el=document.getElementById(b.dataset.jump);
+    if(el)el.scrollIntoView({behavior:"smooth",block:"start"});
+  });
   if(current==="atlas"){
     ["q","f-device","f-field","f-stage"].forEach(id=>{
       document.getElementById(id).addEventListener("input",renderAtlas);
@@ -225,14 +232,14 @@ function openDetail(id){
     chain=`<div class="route-chain">
       ${r.kid?`<div class="step">兒童期<br><b>${esc(r.kid)}</b></div><span>→</span>`:""}
       ${r.young?`<div class="step">青年期<br><b>${esc(r.young)}</b></div><span>→</span>`:""}
-      <div class="step"><img src="${esc(c.img)}" alt="">成體<br><b>${esc(c.zh)}</b></div></div>`;
+      <div class="step"><img referrerpolicy="no-referrer" src="${esc(c.img)}" alt="">成體<br><b>${esc(c.zh)}</b></div></div>`;
   }
   const foods=r.foods&&r.foods.length?`<p><b>主食（${esc(r.cat||"")}）</b>：${r.foods.map(x=>`${x[0]} ${esc(x[1])} ${esc(x[2])}`).join("、")}<br>
     食物細胞：同類 5 點＝1 圖示，最多 4 個，兒童期佔最多決定青年期。</p>`:"";
   const el=document.getElementById("detail");
   el.innerHTML=`<div class="sheet">
     <button class="close" aria-label="關閉">×</button>
-    <img class="big" src="${esc(c.img)}" alt="${esc(c.zh)}">
+    <img class="big" referrerpolicy="no-referrer" src="${esc(c.img)}" alt="${esc(c.zh)}">
     <h2>${esc(c.zh)}</h2>
     <div class="names">${esc(c.en)} · ${esc(c.jp)}<br>
     <span class="tag">${f?esc(f.zh):"共通"}</span><span class="tag">${esc(c.stage)}</span>
