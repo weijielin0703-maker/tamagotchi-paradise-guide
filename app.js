@@ -198,8 +198,15 @@ lab(){
    <li><b>設定</b>（電腦 → 設定）：音量、亮度、更改日期／時間。</li>
    <li><b>microSD 更新</b>：支援 2GB～32GB microSD／microSDHC，超過不支援；插卡時金屬端子面朝上，推到底聽到喀噠聲，取出先推入占位卡彈出再換真卡。更新方式看官方網站。</li>
    <li><b>遇到問題</b>：無法通訊就牢固連接兩台通訊接口並保持到結束；出現電池吉畫面請家人幫忙換電池；不懂 Paradise 操作看 Paradise 一側的培育指南。</li>
-   <li><b>用戶資訊</b>：研究員卡片（名字、生日、研究員等級，A 查看星球情況）與裝飾道具都在這裡。</li></ul>
-   <p class="lab-note">資料來源：使用者提供的《巨蛋機漢化版研究指南》、玩法操作說明與食物搜尋／限定角色圖表（圖表署名 maikelousyu）。本站為非官方粉絲整理，名稱與規則以實機顯示為準；實驗室密碼 22 組在「商店碼」章節。</p>`)
+   <li><b>用戶資訊</b>：研究員卡片（名字、生日、研究員等級，A 查看星球情況）與裝飾道具都在這裡。</li></ul>`)
+   +block("👑","g-orange","店頭 Lab Tama 限定：Royal Kingdom（2026-11-20 起）",`
+   <p>這不是商店碼、也不是大蛋機（My Lab）的內容，而是<b>店頭大型機台 Lab Tama</b> 的期間主題 <b>Royal Kingdom 王國</b>，2026-11-20 起取代 Pacific Island。帶你的 Paradise 去有 Lab Tama 的店（台灣據點見下），把主機接上機台通訊就能拿限定物品，<b>不用輸入任何碼</b>。</p>
+   <ul><li><b>Dance Party 小遊戲</b>（收集玫瑰、躲其他舞者；按住 A 順時針轉、B 逆時針轉）：集 1 朵玫瑰＝Impressive Beard 帥氣鬍子，2–3 朵＝Royal Cape 王族披風，4–5 朵＝Party Tiara 派對皇冠。想全收集要分三趟瞄準不同朵數。</li>
+   <li><b>物品下載</b>：Luxury Bath 豪華浴缸、Princess Bed 公主床、Royal Dance Stage 王族舞池，另有食物 High-Grade Melon 高級哈密瓜、Hors d'oeuvre 開胃菜，接上機台直接下載。</li>
+   <li><b>限定交配角色</b>：Camelitchi 與 Falcotchi 只在 Royal Kingdom 出現，玩交配小遊戲有機會生出帶牠們眼睛／顏色的寶寶。</li>
+   <li>台灣 Lab Tama 據點（查證版）：台北車站、微風紀伊國屋、台中、台南府前、高雄車站；各店主題更新時間可能不同，去之前先打電話確認是不是 Royal Kingdom。</li></ul>
+   ${window.TAMA_ROYAL_IMG?`<figure class="lab-chart"><img loading="lazy" src="${window.TAMA_ROYAL_IMG}" alt="Lab Tama Royal Kingdom 限定物品"><figcaption>官方圖：上排小遊戲獎勵，下排物品下載（點圖可放大）</figcaption></figure>`:""}`)
+   +`<p class="lab-note">資料來源：使用者提供的《巨蛋機漢化版研究指南》、玩法操作說明與食物搜尋／限定角色圖表（圖表署名 maikelousyu）。本站為非官方粉絲整理，名稱與規則以實機顯示為準；實驗室密碼 22 組在「商店碼」章節。</p>`
   )},
 codes(){
   return section("兌換碼：商店碼 116 組＋實驗室密碼 22 組",`
@@ -354,6 +361,11 @@ function openDetail(id){
 render();
 
 (function(){let b=document.getElementById("to-top");
-if(!b){b=document.createElement("button");b.id="to-top";b.setAttribute("aria-label","返回頂層");b.title="返回頂層";b.innerHTML="⬆<span>頂層</span>";document.body.appendChild(b);}
+if(!b){b=document.createElement("button");b.id="to-top";b.setAttribute("aria-label","返回頂層");b.title="返回頂層";b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5l7 8h-4v6h-6v-6H5z" fill="currentColor"/></svg><span>頂層</span>';document.body.appendChild(b);}
 addEventListener("scroll",()=>b.classList.toggle("show",scrollY>400),{passive:true});
 b.onclick=()=>scrollTo({top:0,behavior:"smooth"});})();
+
+(function(){const hd=document.querySelector("header");if(!hd||!window.TAMA_IMAGES)return;
+const ids=["egg","land-3","water-3","sky-3"];const div=document.createElement("div");div.className="header-deco";
+div.innerHTML=ids.filter(id=>window.TAMA_IMAGES[id]).map(id=>`<img src="${window.TAMA_IMAGES[id]}" alt="">`).join("");
+hd.insertBefore(div,hd.firstChild);})();

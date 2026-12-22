@@ -131,3 +131,38 @@ a{color:#7ad7ff}
 .neon-tag{display:inline-block;vertical-align:middle;margin-left:6px;padding:2px 10px;border-radius:999px;background:linear-gradient(135deg,#4a148c,#6a1b9a);border:1.5px solid #69f0ae;color:#69f0ae;font-size:12px;font-weight:900;letter-spacing:.1em;box-shadow:0 0 7px rgba(105,240,174,.45)}
 
 .code-img{width:100%;height:150px;object-fit:cover;border-radius:10px;margin-bottom:8px;background:#fff}
+
+/* ===== cute official-inspired theme ===== */
+html,body{background:#fff5fa;color:#3d2b5c;background-image:radial-gradient(#ffd6e8 2.2px,transparent 2.3px),radial-gradient(#cdeffd 2.2px,transparent 2.3px);background-size:44px 44px,44px 44px;background-position:0 0,22px 22px}
+header{text-align:center;padding:14px 8px 4px}
+.header-deco{display:flex;justify-content:center;gap:10px;margin:2px 0 0}
+.header-deco img{width:54px;height:54px;object-fit:contain;filter:drop-shadow(0 3px 0 rgba(255,143,179,.45))}
+h1{color:#e91e63;text-shadow:2px 2px 0 #ffe3ef;font-size:30px;margin:4px 4px 2px}
+.sub{color:#7a6aa8}
+#chapters{justify-content:center}
+#chapters button{background:#fff;color:#5b4a8a;border:2.5px solid #ffb7d5;box-shadow:0 3px 0 #ffb7d5;padding:9px 18px}
+#chapters button.active{background:linear-gradient(180deg,#ff8fb3,#ff5c8a);color:#fff;border-color:#ff5c8a;box-shadow:0 3px 0 #d81b60}
+section.card{background:rgba(255,255,255,.94);border:2.5px solid #ffd6e8;border-radius:24px;box-shadow:0 4px 0 #ffe3ef}
+section.card h2{border:2.5px dashed #ff8fb3;background:#fff0f6;color:#d81b60;box-shadow:0 3px 0 #ffd6e8}
+section.card h3{color:#5b4a8a}
+.field-nav{background:rgba(255,245,250,.96);justify-content:center;border-radius:0 0 16px 16px}
+.field-nav button{background:#fff;color:#5b4a8a;border:2px solid #c9b8ff}
+.char,.code,.food-card{background:#fff;border:2px solid #ffe3ef;box-shadow:0 3px 0 #ffe3ef}
+.char .en,.code .note{color:#9a8ac2}
+.code .c{color:#e91e63}
+input,select,textarea{background:#fff;color:#3d2b5c;border:2px solid #ffb7d5}
+.m-head{background:#f3efff;border-color:#d9ccff}
+.m-default,.m-cell .en{color:#5b4a8a}
+.col0{background:#fff3c4}.col1{background:#ffe3ef}.col2{background:#dff3ff}.col3{background:#e4f7d4}
+.sheet{background:#fff5fa}
+.tabs button{background:#fff;color:#5b4a8a;border:2px solid #ffb7d5}
+.tabs button.active{color:#d81b60;border-color:#ff5c8a;background:#fff0f6}
+footer{color:#9a8ac2;text-align:center}
+a{color:#1565c0}
+.guide-text{color:#3d2b5c}
+.lab-chart img{border:2.5px solid #ffd6e8}
+/* egg-shaped back to top, perfectly centered */
+#to-top{width:58px;height:68px;border-radius:50% 50% 50% 50%/58% 58% 42% 42%;padding:0;justify-content:center;align-items:center;gap:1px;border:3px solid #fff;background:linear-gradient(180deg,#ff8fb3,#e91e63);box-shadow:0 4px 0 #ad1457,0 8px 16px rgba(216,27,96,.35);text-shadow:none}
+#to-top svg{width:22px;height:22px;display:block;margin:0 auto}
+#to-top span{font-size:12px;line-height:1;display:block;text-align:center}
+#to-top:active{transform:translateY(3px);box-shadow:0 1px 0 #ad1457}
