@@ -187,3 +187,5 @@ table{color:#3d2b5c}th{background:#f3efff}th,td{border-color:#e3d9ff}
 .header-deco img{background:#fff;border:2.5px solid #ffd6e8;border-radius:50%;padding:4px;width:58px;height:58px}
 .young-row{color:#3d2b5c}
 .hunt.volcano{color:#e65100}.hunt.spring{color:#0277bd}.hunt.both{color:#2e7d32}
+
+.official-logo{width:min(300px,72vw);display:block;margin:6px auto 0;filter:drop-shadow(0 3px 0 rgba(255,143,179,.4))}
