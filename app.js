@@ -210,7 +210,7 @@ lab(){
   )},
 codes(){
   return section("兌換碼：商店碼 116 組＋實驗室密碼 22 組",`
-  <p>內文區分：<b>商店碼</b>（8 位數字，解鎖商店物品，含 3 組聯名碼）與<b>實驗室密碼</b>（英數 8 碼，看角色細胞）。點卡片複製。有圖的卡片是官方／社群公布的物品圖，其餘目前只有文字碼。</p>
+  <p>內文區分：<b>商店碼</b>（8 位數字，解鎖商店物品，含 3 組聯名碼）與<b>實驗室密碼</b>（英數 8 碼，看角色細胞）。點卡片複製。每張卡片都有物品圖（官方／社群公布圖）。</p>
   ${window.TAMA_CODE_HOWTO?`<figure class="lab-chart"><img loading="lazy" src="${window.TAMA_CODE_HOWTO.howto2}" alt="商店碼與實驗室碼兌換方法"><figcaption>兌換方法：長按旋鈕進 Lab Mode，商店→商店碼；研究紀錄→拓麻顯微鏡→實驗室碼（點圖可放大）</figcaption></figure>`:""}
   <div class="toolbar"><input type="search" id="code-q" placeholder="搜尋物品／角色／碼"></div>
   <h3>商店碼（116 組）</h3><div id="shop-grid" class="code-grid"></div>
