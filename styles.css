@@ -166,3 +166,24 @@ a{color:#1565c0}
 #to-top svg{width:22px;height:22px;display:block;margin:0 auto}
 #to-top span{font-size:12px;line-height:1;display:block;text-align:center}
 #to-top:active{transform:translateY(3px);box-shadow:0 1px 0 #ad1457}
+
+/* fix dark-theme leftovers on light theme */
+.code{color:#3d2b5c;text-align:left}
+.code .n{color:#3d2b5c;font-size:16px}
+.code .n span{color:#9a8ac2!important;font-size:13px}
+.guide-block{background:#fff;border:2.5px solid #ffe3ef;box-shadow:0 3px 0 #ffe3ef}
+.guide-text,.guide-text p,.guide-text li{color:#3d2b5c}
+.char{color:#3d2b5c}.char .zh{color:#3d2b5c}.char .jp{color:#b3a6d9}
+.m-cell .zh{color:#3d2b5c}.m-head .cat{color:#3d2b5c}
+.food-card{color:#3d2b5c}.food-name{color:#3d2b5c}
+.tag{color:#7a6aa8;border-color:#d9ccff}.tag.warn{color:#b26a00;border-color:#ffb74d}
+table{color:#3d2b5c}th{background:#f3efff}th,td{border-color:#e3d9ff}
+.progress{color:#d81b60}
+.sheet{color:#3d2b5c}.sheet .names{color:#9a8ac2}.close{color:#d81b60}
+.route-chain .step{background:#fff;border:2px solid #ffe3ef;color:#3d2b5c}
+.detail{background:rgba(255,214,232,.75)}
+.toast{background:#ff5c8a;color:#fff}
+.lab-note{color:#9a8ac2}
+.header-deco img{background:#fff;border:2.5px solid #ffd6e8;border-radius:50%;padding:4px;width:58px;height:58px}
+.young-row{color:#3d2b5c}
+.hunt.volcano{color:#e65100}.hunt.spring{color:#0277bd}.hunt.both{color:#2e7d32}

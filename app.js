@@ -366,6 +366,6 @@ addEventListener("scroll",()=>b.classList.toggle("show",scrollY>400),{passive:tr
 b.onclick=()=>scrollTo({top:0,behavior:"smooth"});})();
 
 (function(){const hd=document.querySelector("header");if(!hd||!window.TAMA_IMAGES)return;
-const ids=["egg","land-3","water-3","sky-3"];const div=document.createElement("div");div.className="header-deco";
+const ids=["land-3","water-25","sky-47","cosmic-135","tama-178"];const div=document.createElement("div");div.className="header-deco";
 div.innerHTML=ids.filter(id=>window.TAMA_IMAGES[id]).map(id=>`<img src="${window.TAMA_IMAGES[id]}" alt="">`).join("");
 hd.insertBefore(div,hd.firstChild);})();
