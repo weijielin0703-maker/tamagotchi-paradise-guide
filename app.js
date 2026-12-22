@@ -56,7 +56,7 @@ function matrixHTML(f){
       h+=`<div class="m-default">預設飼料／混合餵食<br>沒有一類佔最多 → 走本欄（不加點數）</div>`;
     }
     const y=byId[col.youngId];
-    h+=`<div class="food"><b>青年：${esc(y.zh)}</b><br>${esc(y.en)}</div></div>`;
+    h+=`<div class="young-head" data-char="${y.id}"><img class="young-img" loading="lazy" referrerpolicy="no-referrer" src="${esc(imgSrc(y))}" alt="${esc(y.zh)}"><div class="food"><b>青年：${esc(y.zh)}</b><br>${esc(y.en)}</div></div></div>`;
   });
   for(let t=0;t<4;t++){
     h+=`<div class="m-rowlabel ${tiers[t][1]}">${tiers[t][0]}</div>`;
