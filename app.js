@@ -226,6 +226,10 @@ lab(){
    <li><b>限定交配角色</b>：Camelitchi 與 Falcotchi 只在 Royal Kingdom 出現，玩交配小遊戲有機會生出帶牠們眼睛／顏色的寶寶。</li>
    <li>台灣 Lab Tama 據點（查證版）：台北車站、微風紀伊國屋、台中、台南府前、高雄車站；各店主題更新時間可能不同，去之前先打電話確認是不是 Royal Kingdom。</li></ul>
    ${window.TAMA_ROYAL_IMG?`<figure class="lab-chart"><img loading="lazy" src="${window.TAMA_ROYAL_IMG}" alt="Lab Tama Royal Kingdom 限定物品"><figcaption>官方圖：上排小遊戲獎勵，下排物品下載（點圖可放大）</figcaption></figure>`:""}`)
+   +block("🛰️","gt-purple","官方新消息：店員研究員換 Neon Planets＋アイカツ！聯名碼（2026-12-10／12-11 公布）",`
+   <ul><li><b>2027-01-09 起（日本實施店鋪）</b>：店頭研究員（店員）持有的通訊機換成 <b>Tamagotchi Paradise – Neon Planets</b>，Pink Land 研究員通訊結束。帶你的 Paradise 到實施店鋪與研究員通訊，每天隨機拿 4 種限定物品（行星裝飾、UFO 立體模型、太空廁所、星星權杖、星星眼鏡、星星皇冠、星星耳機、遊具、拓麻 UFO、拋物面天線、行星坐墊、太空旋轉木馬、星星摩天輪、宇宙杯），所有 Paradise 機型都能用；下載物品欄超過 40 個要先刪。台灣店鋪是否同步實施，官方未公布，去之前先問店家。</li>
+   <li><b>アイカツ！アンコール第 2 彈聯名（2026-12-17 起稼働）</b>：聯名卡背面印有 Paradise 商店碼，可解鎖「立式麥克風」與「螢光棒」兩件物品；碼印在實體卡上、官方未公開碼號，本站商店碼清單無法收錄。輸入方式：長按旋鈕進 Lab 選單 → 商店碼。</li></ul>
+   <p>來源：<a href="https://tamagotchi-official.com/jp/series/paradise/news/01_1821/" target="_blank" rel="noopener">官方 2026-12-11 研究員通訊</a>、<a href="https://tamagotchi-official.com/jp/series/paradise/news/01_1901/" target="_blank" rel="noopener">官方 2026-12-10 アイカツ！聯名碼</a>。</p>`)
    +`<p class="lab-note">資料來源：使用者提供的《巨蛋機漢化版研究指南》、玩法操作說明與食物搜尋／限定角色圖表（圖表署名 maikelousyu）。本站為非官方粉絲整理，名稱與規則以實機顯示為準；實驗室密碼 22 組在「商店碼」章節。</p>`
   )},
 codes(){
